@@ -1,11 +1,22 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { homedir } from "node:os";
+import { join, resolve } from "node:path";
 
 export type ConfigResult =
   | { directory: string }
   | { error: "no-directory-configured" };
 
 const DEFAULT_CONFIG_PATH = resolve(process.cwd(), "plan-viewer.config.json");
+
+/**
+ * Expand a leading `~` to the user's home directory. Other paths (absolute or
+ * relative) are returned unchanged so `resolve()` keeps its existing behavior.
+ */
+function expandTilde(p: string): string {
+  if (p === "~") return homedir();
+  if (p.startsWith("~/")) return join(homedir(), p.slice(2));
+  return p;
+}
 
 /**
  * Load the watched directory from plan-viewer.config.json.
@@ -42,7 +53,7 @@ export function loadConfig(configPath: string = DEFAULT_CONFIG_PATH): ConfigResu
     return { error: "no-directory-configured" };
   }
 
-  const directory = resolve(directories[0]);
+  const directory = resolve(expandTilde(directories[0]));
   console.log(`[config] watching directory: ${directory}`);
   return { directory };
 }

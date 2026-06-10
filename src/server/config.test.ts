@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { loadConfig } from "./config";
 
@@ -22,6 +22,13 @@ describe("loadConfig", () => {
     const cfg = join(dir, "plan-viewer.config.json");
     await writeFile(cfg, JSON.stringify({ directories: ["/some/plans", "/ignored"] }));
     expect(loadConfig(cfg)).toEqual({ directory: resolve("/some/plans") });
+  });
+
+  test("leading ~ expands to the home directory", async () => {
+    const dir = await tempDir();
+    const cfg = join(dir, "plan-viewer.config.json");
+    await writeFile(cfg, JSON.stringify({ directories: ["~/.claude/plans"] }));
+    expect(loadConfig(cfg)).toEqual({ directory: join(homedir(), ".claude/plans") });
   });
 
   test("missing file degrades to no-directory-configured", async () => {
