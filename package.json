@@ -5,8 +5,6 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n server,vite \"bun run --watch src/server/index.ts\" \"vite\"",
-    "build": "vite build",
-    "start": "bun run build && NODE_ENV=production bun run src/server/index.ts",
     "test": "bun run test:server && bun run test:client",
     "test:server": "bun test src/server",
     "test:client": "vitest run",

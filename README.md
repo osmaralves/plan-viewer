@@ -45,13 +45,6 @@ Development (hot-reloading server + Vite client):
 bun run dev
 ```
 
-Production (builds the client, then serves API + static build from one Bun
-process):
-
-```bash
-bun run start
-```
-
 Then open the URL printed in the terminal, pick a plan from the list, read it,
 select text to add comments, and click **Copy revision prompt** to put the
 assembled feedback on your clipboard — ready to paste into Claude.

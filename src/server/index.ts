@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import { serveStatic } from "hono/bun";
 import { loadConfig, type ConfigResult } from "./config";
 import { listFiles, readFileContent, resolveSafePath } from "./files";
 
@@ -38,10 +37,6 @@ export function createApp(config: ConfigResult = loadConfig()): Hono {
     }
     return c.json(content);
   });
-
-  // Production: serve the built client. Harmless in dev (Vite proxies /api).
-  app.use("/*", serveStatic({ root: "./dist/client" }));
-  app.get("/*", serveStatic({ path: "./dist/client/index.html" }));
 
   return app;
 }

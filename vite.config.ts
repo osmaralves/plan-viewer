@@ -15,8 +15,4 @@ export default defineConfig({
       "/api": "http://localhost:3000",
     },
   },
-  build: {
-    outDir: resolve(__dirname, "dist/client"),
-    emptyOutDir: true,
-  },
 });
