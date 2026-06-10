@@ -1,0 +1,427 @@
+/* Theme tokens. data-theme is set on <html> by the theme system. */
+:root,
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-elevated: #f6f7f9;
+  --border: #e2e5ea;
+  --text: #1c2024;
+  --text-muted: #5b6370;
+  --accent: #2f6feb;
+  --accent-contrast: #ffffff;
+  --code-bg: #f0f1f4;
+  --selected-bg: #e8f0fe;
+}
+
+:root[data-theme="dark"] {
+  --bg: #15181c;
+  --bg-elevated: #1c2024;
+  --border: #2b3038;
+  --text: #e6e9ee;
+  --text-muted: #9aa3b0;
+  --accent: #6ea0ff;
+  --accent-contrast: #0c0e11;
+  --code-bg: #22272e;
+  --selected-bg: #21314f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ---- App shell: three-pane layout ---- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.app__brand {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.app__theme-toggle {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app__panes {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr) 18rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.app__pane {
+  overflow: auto;
+  min-height: 0;
+}
+
+.app__pane--list {
+  border-right: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.app__pane--drawer {
+  border-left: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding: 1rem;
+}
+
+/* ---- File list ---- */
+.file-list {
+  padding: 0.75rem;
+}
+
+.file-list__title,
+.drawer__title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0.25rem 0.25rem 0.75rem;
+}
+
+.file-list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.file-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.5rem 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+}
+
+.file-list__item:hover {
+  background: var(--bg);
+}
+
+.file-list__item[aria-current="true"] {
+  background: var(--selected-bg);
+}
+
+.file-list__name {
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.file-list__time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.file-list__empty,
+.drawer__placeholder,
+.document__empty {
+  color: var(--text-muted);
+  padding: 0.5rem;
+}
+
+/* ---- Document typography ---- */
+.document {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 2.5rem 6rem;
+}
+
+.document__body > section[data-heading] {
+  margin: 0;
+}
+
+.document__body :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.3;
+  margin: 1.6em 0 0.6em;
+}
+
+.document__body h1 {
+  font-size: 1.9rem;
+}
+.document__body h2 {
+  font-size: 1.5rem;
+}
+.document__body h3 {
+  font-size: 1.25rem;
+}
+
+.document__body p,
+.document__body ul,
+.document__body ol {
+  margin: 0.6em 0;
+}
+
+.document__body code {
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 0.15em 0.35em;
+  font-size: 0.9em;
+}
+
+.document__body pre {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.document__body pre code {
+  background: none;
+  padding: 0;
+}
+
+.document__body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+.document__body th,
+.document__body td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.document__body th {
+  background: var(--bg-elevated);
+}
+
+.document__body blockquote {
+  margin: 1em 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--border);
+  color: var(--text-muted);
+}
+
+.document__body ul.contains-task-list {
+  list-style: none;
+  padding-left: 1rem;
+}
+
+/* ---- Collapsible sections (ADR-006: class-based, never unmounted) ---- */
+.document__body section[data-heading] > :is(h1, h2, h3, h4, h5, h6) {
+  cursor: pointer;
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+.document__body section[data-heading] > :is(h1, h2, h3, h4, h5, h6)::before {
+  content: "▾";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+  transition: transform 0.12s ease;
+}
+
+.document__body section.section--collapsed > :is(h1, h2, h3, h4, h5, h6)::before {
+  content: "▸";
+}
+
+/* Hide everything after the heading while collapsed; nodes stay in the DOM. */
+.document__body section.section--collapsed > *:not(:first-child) {
+  display: none;
+}
+
+/* ---- Comment highlights (CSS Custom Highlight API, no DOM mutation) ---- */
+::highlight(plan-viewer-comment) {
+  background-color: rgba(250, 204, 21, 0.35);
+  color: inherit;
+}
+
+:root[data-theme="dark"] ::highlight(plan-viewer-comment) {
+  background-color: rgba(250, 204, 21, 0.28);
+}
+
+/* ---- Floating "Add comment" affordance ---- */
+.comment-affordance {
+  position: fixed;
+  transform: translate(-50%, 0.4rem);
+  z-index: 20;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  padding: 0.4rem;
+}
+
+.comment-affordance__add,
+.comment-affordance__save,
+.comment-affordance__actions button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.comment-affordance__add,
+.comment-affordance__save {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.comment-affordance__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 16rem;
+}
+
+.comment-affordance__quote {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-height: 3.2em;
+  overflow: hidden;
+}
+
+.comment-affordance__note {
+  font: inherit;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.4rem;
+}
+
+.comment-affordance__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ---- Copy revision prompt (the product's payoff action) ---- */
+.copy-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.25rem 0.85rem;
+  flex-wrap: wrap;
+}
+
+.copy-prompt__button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1 1 auto;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.copy-prompt__button:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.copy-prompt__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.copy-prompt__confirmation {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ---- Comment drawer list ---- */
+.drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.drawer__item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+  background: var(--bg);
+}
+
+.drawer__heading {
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.drawer__quote {
+  margin: 0 0 0.4rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--accent);
+  font-size: 0.9rem;
+}
+
+.drawer__note {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.drawer__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.drawer__actions button {
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.drawer__delete {
+  color: #d23f3f;
+}
